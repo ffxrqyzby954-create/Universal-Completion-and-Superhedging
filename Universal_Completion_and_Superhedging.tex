@@ -1,0 +1,369 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\ifdefined\pdfglyphtounicode
+\IfFileExists{glyphtounicode-cmr.tex}{\input{glyphtounicode-cmr.tex}}{}
+\pdfgentounicode=1
+\fi
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array,enumitem,longtable,calc}
+\usepackage{xspace}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\ri}{\operatorname{ri}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\co}{\preceq_{\mathrm{cx}}}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\SSM}{\mathcal S}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\NWZ}{Nutz, Wang and Zhang\xspace}
+\newcommand{\sectiontitle}[1]{\section{#1}}
+\newcommand{\AW}{\mathcal{AW}_1}
+
+\newcommand{\PP}{\mathcal P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\U}{\mathcal U}
+\newcommand{\N}{\mathcal N}
+\newcommand{\I}{\mathsf I}
+\newcommand{\EE}{\mathsf E}
+\newcommand{\SSS}{\mathsf S}
+\newcommand{\esssup}{\operatorname*{ess\,sup}}
+\newcommand{\one}[1]{\ind_{\{#1\}}}
+\hypersetup{pdfauthor={Zhouding Liu},pdftitle={Universal completion and the cost of superhedging}}
+\title[Universal completion and superhedging]{Universal completion and the cost of superhedging}
+\author{Zhouding Liu}
+\date{December 22, 2026. Preliminary Research Draft --- Version 1.0}
+\subjclass[2020]{Primary 91G20, 60G44. Secondary 28A05, 60G40}
+\keywords{Superhedging, uncertain volatility, universal completion, Snell envelope, measurable selection}
+\begin{document}
+\begin{abstract}
+In the one-dimensional uncertain-volatility market with variance rate in $[1,2]$, we construct a claim between zero and one whose largest expected exercise payoff is $1/m$ and whose least superhedging capital is one, for any integer $m\ge2$. The payoff is adapted to the universally completed filtration and can have Lipschitz paths. Its robust conditional exercise values have no common version even at one deterministic date. For a family of claims on two realized variances and a Brownian increment we compute both prices. The seller must dominate the pointwise continuation values by universally measurable functions before averaging over the increment. The exercise price instead uses the largest pointwise average of the continuation values. We also characterize aggregation at the intermediate date by the existence of almost optimal measurable choices under each distribution of the first variance.
+\end{abstract}
+\maketitle
+
+\section{The cost of a common trading strategy}
+
+Suppose that at an intermediate date the market will reveal one of $m$ equally likely outcomes. For each fixed history at most one outcome can lead to a payment of one dollar. Buying the corresponding digital option costs $1/m$. Can the seller make this choice as a function of the history? We give a market in which any common trading strategy must allow for all $m$ payments on a set of histories of full Lebesgue measure. The cost is one dollar. The histories are summarized by a single observed variance.
+
+Let $S$ be the coordinate process on the space of real c\`adl\`ag paths starting at zero on $[0,\infty)$, equipped with its Borel field $\FF$ and raw filtration $\mathbb F$. Let $\PP$ consist of \emph{all} laws under which $S$ is a continuous local martingale with
+\begin{equation}\label{eq:rate}
+  \langle S\rangle_t=\int_0^t a_s\dd s,\qquad 1\le a_s\le2
+  \quad\text{a.e.}
+\end{equation}
+Write
+\[
+ \GG_t=\FF_t^*\vee\N^\PP,\qquad \HH_t=\bigcap_{u>t}\GG_u.
+\]
+The star denotes the intersection of the completions for all probability measures on $\FF_t$. The family $\N^\PP$ consists of all sets admitting a Borel null cover under each model, allowing a different cover under each law. We write $\mathbb G,\mathbb H$ for the resulting filtrations. Under each $P\in\PP$, passage to the usual augmentation of $\mathbb H$ gives the usual augmentation of $\mathbb F$. In particular $S$ is still a martingale on each bounded horizon.
+
+For $T=5$, let $\mathcal T_t$ denote the $\mathbb H$-stopping times in $[t,T]$. For a bounded nonnegative $\mathbb H$-optional process $\xi$, set
+\begin{align}
+ \EE(\xi)&=\sup_{P\in\PP}\sup_{\tau\in\mathcal T_0}\E^P\xi_\tau,\label{eq:ex}\\
+ \SSS(\xi)&=\inf\{p:\ \exists\, H,\quad p+(H\cdot S)_t\ge\xi_t
+       \text{ for all }t\le T,\ P\text{-a.s. for every }P\in\PP\}.\label{eq:hedge}
+\end{align}
+The integrand $H$ is common, $\mathbb H$-predictable, integrable with respect to $S$ under every model and has supermartingale gains under each. Stochastic integrals in \eqref{eq:hedge} can be taken separately under each law. Our upper bounds use $\mathbb G$-predictable strategies. Thus the prices below are unchanged if this smaller class is used throughout.
+
+At a deterministic time $t$ the robust conditional exercise value is
+\begin{equation}\label{eq:agg}
+ Y_t^P=\esssup_{\substack{Q\in\PP,\ Q=P\text{ on }\HH_t\\ \tau\in\mathcal T_t}}
+       \E^Q[\xi_\tau\mid\HH_t]\qquad(P\text{-a.s.}).
+\end{equation}
+Aggregation at $t$ means that one $\HH_t$-measurable variable represents $Y_t^P$ for all $P$.
+
+\begin{theorem}\label{th:main}
+For every $m\ge2$ there is a $\mathbb G$-adapted payoff $\xi$ with $0\le\xi\le1$ and $1$-Lipschitz paths such that
+\[
+ \EE(\xi)=1/m,\qquad \SSS(\xi)=1.
+\]
+The infimum is attained. The family \eqref{eq:agg} does not aggregate at time $2$. Both conclusions also hold for a bounded optional payoff supported at just one interior exercise date.
+\end{theorem}
+
+The distinction between two payoff domains matters here. Rodrigues \cite[Theorems 2.3 and 3.5]{R} assumes that the payoff is c\`adl\`ag and adapted to $\mathbb F_+$, \emph{before} completion. The irregular-payoff formulation of \cite{L} likewise assumes $\mathbb F_+$-optionality. The question recorded as MF-OP-010 in \cite{M} allows optionality in the completed right-continuous filtration. Theorem~\ref{th:main} answers the latter formulation in the negative. The payoffs are bounded even after shifting the initial history, so integrability and the class~(D) requirement present no difficulty. The example leaves the pre-completion results intact.
+
+Nutz and van Handel \cite[Examples 5.3 and 5.5]{NvH} use consecutive quadratic variations to exhibit obstructions to the measurability of conditional sublinear expectations. In particular, Example~5.5 uses a model of set theory with a nonmeasurable projection of a coanalytic set. We allow universally measurable payoffs and use a construction of Grzegorek type \cite{Gr,Fr} in ordinary ZFC. An intervening traded digital option turns the projection problem into a difference between two scalar prices. The price calculation below applies to every $[0,1]$-valued universally measurable reward of the specified form. It also explains why equality of prices alone cannot guarantee aggregation.
+
+
+\section{Three observations and two prices}\label{sec:prices}
+
+\subsection{The market and its clock}
+The differential characteristics in \eqref{eq:rate} range over the constant set $\{(0,a,0):1\le a\le2\}$. Taking the same family for future increments after each history gives an analytic graph and stability under conditioning and pasting by \cite[Theorem 2.1(i)]{NN}, as in \cite[Section 3.3.2]{R}. Saturation follows directly. An equivalent $\sigma$-martingale law makes the continuous, locally bounded $S$ a local martingale and preserves its quadratic variation, hence \eqref{eq:rate}. Domination by the continuous characteristic is automatic since the drift and jump characteristics vanish. In this example all randomizations of the initial variance are allowed. This uses the full class of weak laws in \eqref{eq:rate}.
+
+We use one clock $C$ equal to $\langle S\rangle$ under every law. For clarity, take the sums of squared increments on dyadic meshes of size $2^{-n}$ including the last partial interval. On $[0,b]$ with $b$ an integer, the error at time $t$ is
+\[
+ 2\int_0^t(S_s-S_{2^{-n}\lfloor 2^ns\rfloor})\dd S_s.
+\]
+Doob's inequality and the isometry bound the expected squared supremum by $64b\,2^{-n}$. Thus the sums converge locally uniformly almost surely under every model. The event that $S$ is continuous and the limit has increments between $t-s$ and $2(t-s)$ for $s<t$ is Borel and has polar complement. On that complement use the clock $C_t=t$. The clock is continuous and $\mathbb G$-adapted. For observations at deterministic dates one may use the raw Borel limits with fixed defaults wherever needed. All path functionals below can be taken Borel on the full path space.
+
+Put $\I=[0,1]$ and define
+\begin{equation}\label{eq:signals}
+ X=C_1-1,\quad \rho=\inf\{t\ge1:C_t-C_1=1\},\quad
+ B=S_\rho-S_1,\quad Z=C_4-C_3-1.
+\end{equation}
+Here $X,Z\in\I$ and $\rho\le2$. For any $u\in\R$ the exponential
+\[
+ \exp\left(iu(S_{t\wedge\rho}-S_1)+
+             \tfrac12u^2(C_{t\wedge\rho}-C_1)\right),\qquad 1\le t\le2,
+\]
+is a bounded complex martingale under every law. In particular $B$ is standard normal conditionally on $\HH_1$. Partition the line at standard Gaussian quantiles into intervals $I_1,\ldots,I_m$ of equal probability, assigning each endpoint to just one interval. Let $J=j$ on $\{B\in I_j\}$. Then
+\begin{equation}\label{eq:coin}
+ P(J=j\mid\HH_1)=1/m,\qquad P\in\PP.
+\end{equation}
+The lower variance bound makes this experiment possible within one calendar unit under every model.
+
+For $x,z\in\I$, write $P^{x,z}$ for the law with deterministic variance rates $1+x$ on $(0,1]$, $1+z$ on $(3,4]$ and one elsewhere, obtained by scaling Brownian increments. This is a Borel kernel in $(x,z)$, with $X=x$ and $Z=z$ almost surely. For fixed $x$ all these laws agree on $\FF_3$ and hence on $\HH_2\subset\GG_3$. We use $P_x=P^{x,0}$ and $P_\nu=\int P_x\,\nu(\dd x)$ for any probability $\nu$ on $\I$. These mixtures belong to $\PP$, by conditioning on an independent initial draw of $x$. More generally, after following any $P\in\PP$ through time $3$ we may use the rate $1+k_J(X)$ on $(3,4]$ for Borel maps $k_j:\I\to\I$, and rate one thereafter. Independent Brownian increments scaled by the prescribed standard deviations give this extension. Raw versions of $X,J$ up to time $3$ suffice for the construction.
+
+\subsection{The claims}
+Write $\U$ for the universal completion of the Borel field on the space in question. Given universally measurable $h_j:\I^2\to[0,1]$, set
+\begin{equation}\label{eq:family}
+ F=h_J(X,Z),\qquad
+ \xi_t=(t-4)^+F \quad(0\le t\le5),\qquad
+ \widehat\xi_t=\one{t=4}F .
+\end{equation}
+The variable $F$ is $\GG_4$-measurable, by pulling back universal measurability under raw versions of the observations and then adding polar sets. The first payoff is continuous and the second is optional since the graph of the deterministic time $4$ is optional and the payment is known there. For either payoff the best exercise from any $t\le4$ gives $F$, attained at $5$ or $4$, respectively. In particular the conditional values at time $2$ are the same. The two examples deliberately have simple exercise rules, so the cost of a common strategy is visible even without an exercise boundary.
+
+Define the pointwise continuation bounds
+\[
+ u_j(x)=\sup_{z\in\I}h_j(x,z).
+\]
+We impose no measurability on $u_j$. Let $\mathcal W$ consist of vectors of universally measurable $w_j:\I\to[0,1]$ with $w_j(x)\ge u_j(x)$ for all $x$ and $j$. This set contains the vector of ones.
+
+\begin{theorem}\label{th:pricing}
+For either payoff in \eqref{eq:family} the prices are
+\begin{align}
+ \EE &= \frac1m\sup_{x\in\I}\sum_{j=1}^m u_j(x),\label{eq:v}\\
+ \SSS&= \frac1m\min_{w\in\mathcal W}\sup_{x\in\I}\sum_{j=1}^m w_j(x).\label{eq:s}
+\end{align}
+There is a superhedge at the minimum with bounded wealth and with trading confined to $(1,\rho]$.
+\end{theorem}
+
+For example, if $h_j=\ind_{A_j}$ put $D_j=\{x:\exists z,\ (x,z)\in A_j\}$. The first price is the largest number of sets $D_j$ containing the same point, divided by $m$. In the second price one first covers each $D_j$ by a universally measurable $E_j$ and minimizes the resulting largest overlap. Indeed, given any feasible $w$ take $E_j=\{w_j=1\}$, which can only lower the cost. For two disjoint nonempty projections the price is $1/2$ if a universally measurable set separates them, and one otherwise.
+
+
+\section{Proof of the price formulas}
+
+\subsection{Exercise}
+We recall two facts about a Borel probability kernel $K_x$ on $\I$. If $h$ is bounded and universally measurable on $\I^2$, then
+\[
+ b(x)=\int h(x,z)K_x(\dd z)
+\]
+is universally measurable and $\int b\dd\nu$ is the integral of $h$ under $\nu(\dd x)K_x(\dd z)$ for every probability $\nu$. Indeed, take a Borel version of $h$ under this joint law and a Borel null set covering the discrepancy. Its sections are $K_x$-null for $\nu$-a.e.\ $x$. The asserted measurability follows because $\nu$ was arbitrary. The same reasoning applies to a finite measure in place of $\nu$.
+
+Fix $P\in\PP$ and let $\nu=\Law_P(X)$. Given $J=j$, the first observation has law $\nu$ by \eqref{eq:coin}. Disintegrate the conditional joint law of $(X,Z)$ given $J=j$ as $\nu(\dd x)K^j_x(\dd z)$ using Borel kernels. Thus
+\[
+ \E^P F=\frac1m\int\sum_j b_j(x)\,\nu(\dd x),
+ \qquad b_j(x)=\int h_j(x,z)K^j_x(\dd z)\le u_j(x).
+\]
+The integrand is bounded by the constant $\sup_x\sum_j u_j(x)$. There is no need to integrate the latter sum as a function of $x$. Conversely, fix $x$ and choose a separate $z_j$ within $\eps$ of the supremum in each branch, in the sense that $h_j(x,z_j)>u_j(x)-\eps$. Use $P_x$ through time $3$, then the rate $1+z_J$ through time $4$. Letting $\eps$ tend to zero and taking the supremum over $x$ proves \eqref{eq:v}.
+
+\subsection{Wealth before the last variance is chosen}
+A common strategy need not come with a specified common version of its stochastic integral. We record how to average its wealth across models without presupposing such a version.
+
+\begin{lemma}\label{lem:kernel}
+For a bounded $\HH_2$-measurable $U$, the function $x\mapsto\E^{P_x}U$ is universally measurable and
+\begin{equation}\label{eq:mix}
+ \E^{P_\nu}U=\int\E^{P_x}U\,\nu(\dd x).
+\end{equation}
+For a common predictable $S$-integrable $H$, write $K_2^P=p+(H\cdot S)_2$ under $P$. If two models agree on $\HH_2$, the joint law of $(J,K_2^P)$ is the same under both. For every bounded continuous $\phi$ the map
+\[
+ x\longmapsto \E^{P_x}\big[\one{J=j}\phi(K_2^{P_x})\big]
+\]
+is universally measurable.
+\end{lemma}
+
+\begin{proof}
+For a fixed $\nu$ the variable $U$ has a Borel version under $P_\nu$ since $\HH_2$ lies in the $P_\nu$-completion of $\FF$. A Borel $P_\nu$-null cover of the discrepancy is $P_x$-null for $\nu$-almost every $x$. Integration of the Borel version gives a Borel function of $x$, proving \eqref{eq:mix} and the first assertion.
+
+Clip $H$ at levels $\pm n$ to obtain $H^n$. For $k\ge1$ put
+\[
+ H^{n,k}_s=k\int_{(s-1/k)^+}^{s}H^n_r\dd r.
+\]
+These processes are bounded, adapted and continuous. Approximate their integrals up to $2$ by left endpoint sums on deterministic dyadic partitions. The sums are common $\HH_2$-measurable variables and converge in $L^2(P)$ for each fixed $n,k$, by \eqref{eq:rate} and the isometry. As $k$ tends to infinity, Lebesgue differentiation and bounded convergence give
+\[
+ \E^P\int_0^2|H^{n,k}_s-H_s^n|^2\dd C_s\longrightarrow0 .
+\]
+As $n$ tends to infinity the corresponding error integral for $H^n-H$ tends to zero almost surely, since $\int_0^2 H_s^2\dd C_s<\infty$ a.s. Stopping when the error integral reaches a fixed small level and applying the isometry gives convergence in probability of the gains. Hence expectations against $\one{J=j}\phi$ are successive pointwise limits, in the indicated order, of expectations computed from the common sums. Each such expectation is the same under agreeing laws and is universally measurable as a function of $x$ under $P_x$. Both properties pass to the limits.
+\end{proof}
+
+Let $p,H$ superhedge either claim. Under each $P$ we have $K_2^P\ge0$ and $\E^P K_2^P\le p$. Under $P^{x,z}$ the variable $F=h_J(x,z)$ is known at time $2$, up to a null set. The supermartingale inequality from the paying date to time $2$ gives $K_2^{P^{x,z}}\ge h_J(x,z)$ almost surely. By Lemma~\ref{lem:kernel} the same inequality holds under $P_x$ for each fixed $z$. Consequently
+\[
+ g_j(x):=m\,\E^{P_x}[\one{J=j}K_2^{P_x}]\ \ge\ h_j(x,z)
+ \qquad\text{for every }x,z.
+\]
+This step takes a supremum of numbers, avoiding any intersection of uncountably many events of probability one. The $g_j$ are universally measurable by the lemma with $\phi(r)=(r^+)\wedge n$ and monotone convergence. Since $\sum_jg_j(x)\le mp$, taking $w_j=g_j\wedge1$ proves the lower bound in \eqref{eq:s}.
+
+
+\subsection{A strategy attaining the bound}
+Take a sequence $w^n\in\mathcal W$ whose costs tend to the infimum in \eqref{eq:s}. The componentwise infimum $w_j=\inf_n w^n_j$ still belongs to $\mathcal W$ and has cost at most that of every member of the sequence. Let $p$ denote this minimum.
+
+For $v<1$ and $r\in\R$ define
+\[
+ d_j(v,r)=\Pp\{r+\sqrt{1-v}\,N\in I_j\},\qquad N\sim N(0,1).
+\]
+Then $\partial_v d_j+\tfrac12\partial_{rr}d_j=0$, $d_j(0,0)=1/m$, and each $d_j$ lies between zero and one. Set $V_s=C_s-C_1$ for $s\ge1$. From time $1$ to $\rho$ use the position
+\begin{equation}\label{eq:strategy}
+ H_s=\sum_j w_j(X)\,\partial_r d_j(V_s,S_{s-}-S_1),
+       \qquad 1<s,\quad V_s<1,
+\end{equation}
+and zero elsewhere. This is $\mathbb G$-predictable because $w_j(X)$ is $\GG_1$-measurable and the clock is continuous. Until $V$ reaches $1-1/n$, It\^o's formula gives the wealth
+\[
+ p-\frac1m\sum_j w_j(X)+\sum_j w_j(X)d_j(V_s,S_s-S_1).
+\]
+The first two terms together are nonnegative. The last sum lies in $[0,1]$ because the probabilities sum to one. The stopped gains are therefore bounded uniformly in $n$. The isometry and monotone convergence show that \eqref{eq:strategy} is square integrable against $S$ up to $\rho$ under each model. Since $B$ hits no partition endpoint with positive probability, the wealth at $\rho$ is
+\[
+ p-\frac1m\sum_j w_j(X)+w_J(X)\ \ge\ u_J(X)\ \ge\ F .
+\]
+The last inequalities are pointwise comparisons, so no measurability of the middle bound is needed. Holding the wealth in cash completes the proof of Theorem~\ref{th:pricing}.
+
+\section{When do the conditional values aggregate?}
+
+The price formula uses measurable upper bounds. Conditional values require approximation from below under the law of the observed variance. For a probability $\nu$ on $\I$ define
+\begin{equation}\label{eq:ess}
+ b^\nu_j=\esssup_{k:\I\to\I\ {\rm Borel}}^{\nu} h_j(\cdot,k(\cdot)).
+\end{equation}
+Take a Borel representative of this completed-measure essential supremum, valued in $[0,1]$.
+
+\begin{theorem}\label{th:agg}
+For either claim in \eqref{eq:family} and each $P\in\PP$,
+\begin{equation}\label{eq:cond}
+ Y^P_2=b_J^\nu(X)\quad P\text{-a.s.},\qquad \nu=\Law_P(X).
+\end{equation}
+Aggregation at time $2$ is equivalent to the following conditions together.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Each $u_j$ is universally measurable.
+\item For every probability $\nu$ on $\I$, every $j$ and every $\eps>0$ there is a Borel $k:\I\to\I$ with
+\begin{equation}\label{eq:selector}
+ h_j(x,k(x))\ge u_j(x)-\eps\qquad\text{for }\nu\text{-a.e. }x.
+\end{equation}
+\end{enumerate}
+When these conditions hold, $u_J(X)$ is an aggregator at time $2$ and the two prices agree.
+\end{theorem}
+
+\begin{proof}
+For each $j$, a countable collection of the functions in \eqref{eq:ess} has supremum $b^\nu_j$ almost everywhere. Indeed, approximate the supremum of the integrals of finite maxima by a sequence of such maxima. Their joint supremum must dominate each candidate almost surely, since adjoining a candidate that exceeds it on a set of positive measure would increase the limiting integral. In particular $b^\nu_j(x)\le u_j(x)$ off a $\nu$-null set, even when $u_j$ is not measurable. Each Borel choice $k$ can be implemented after time $3$ on branch $j$, leaving the law unchanged through time $3$. Its reward on that branch is known at time $2$. The countable representation therefore gives $Y^P_2\ge b^\nu_J(X)$.
+
+For the reverse inequality fix $Q=P$ on $\HH_2$ with $Q\in\PP$, an event $A\in\HH_2$ and an index $j$. Under $Q$ restrict the joint distribution of $(X,Z)$ to $A\cap\{J=j\}$ and write the resulting finite measure as $\lambda(\dd x)K_x(\dd z)$. Here $\lambda\ll\nu$. There is a Borel $q:\I^2\to\I$ such that $q(x,\cdot)$ sends Lebesgue measure to $K_x$, by the quantile construction. For each $s$ the function $x\mapsto q(x,s)$ is a Borel choice. Hence
+\[
+ \E^Q[\ind_A\one{J=j}F]
+   =\int_0^1\!\!\int h_j(x,q(x,s))\,\lambda(\dd x)\dd s
+   \le \int b^\nu_j(x)\,\lambda(\dd x).
+\]
+Completed Fubini applies by taking a Borel version under the product measure. Summing over $j$ and varying $A$ proves the conditional upper bound, hence \eqref{eq:cond}.
+
+Now suppose $U$ aggregates, clipped to $[0,1]$. Under $P_x$ the essential supremum in \eqref{eq:ess} at the single atom $x$ is exactly $u_j(x)$. Thus
+\[
+ u_j(x)=m\,\E^{P_x}[\one{J=j}U]
+\]
+is universally measurable by Lemma~\ref{lem:kernel}. Using \eqref{eq:mix} for $|U-u_J(X)|$ gives $U=u_J(X)$ under every $P_\nu$. Equations \eqref{eq:coin} and \eqref{eq:cond} now imply $b^\nu_j=u_j$ $\nu$-almost everywhere for each $j$. Among the countable choices representing $b^\nu_j$ select the first meeting \eqref{eq:selector}, using a default on the exceptional null set. This is a $\nu$-completion measurable map and has a Borel version.
+
+Conversely, (i) and (ii) give $b^\nu_j=u_j$ $\nu$-almost everywhere for every $\nu$, by using $\eps=1/n$. This proves aggregation by \eqref{eq:cond}. Taking $w=u$ in \eqref{eq:s} gives equality of prices.
+\end{proof}
+
+\begin{remark}
+For a Borel reward the projections $\{u_j>r\}$ are analytic. Measurable selection on $\{(x,z):h_j(x,z)>r\}$ for finitely many grid levels $r$ supplies \eqref{eq:selector} after taking Borel versions under $\nu$. More generally the argument applies to upper semianalytic rewards by the Jankov--von Neumann theorem \cite[Proposition 7.49]{BS}. This recovers the usual role of analytic level sets within the present example.
+\end{remark}
+
+
+\section{Disjoint projections of full outer measure}\label{sec:construction}
+
+We give the measure-theoretic construction in detail to specify the set-theoretic assumptions behind Theorem~\ref{th:main}. Let $\ell$ be Lebesgue probability on the circle $[0,1)$, with addition modulo one, and let $\ell^*$ denote its outer measure. Write $\kappa$ for the least cardinality of a set of positive Lebesgue outer measure. We identify a cardinal with its initial ordinal. No assumption on the size of $\kappa$ relative to the continuum is needed.
+
+\begin{lemma}\label{lem:split}
+There are pairwise disjoint $D_1,\ldots,D_m\subset[0,1)$ with $\ell^*(D_j)=1$ for every $j$ and with $D=\bigcup_jD_j$ of cardinality $\kappa$.
+\end{lemma}
+
+\begin{proof}
+Let $G$ be the subgroup generated by an irrational rotation and $L=G+\{0,1/m,\ldots,(m-1)/m\}$. Choose a set $A$ of positive outer measure and cardinality $\kappa$. From each coset of $L$ meeting $A$ choose one point of $A$ and call the resulting set $R$. The sets
+\[
+ D_j=R+G+(j-1)/m,\qquad 1\le j\le m,
+\]
+are disjoint, since $G$ contains no nonzero rational rotation. Their union contains $A$ and has cardinality at most $\kappa$ since $L$ is countable. All have the same outer measure by translation, so each has positive outer measure.
+
+For a fixed $D_j$ take a Borel hull $M\supset D_j$ of measure $\ell^*(D_j)$. Each $M+g$ with $g\in G$ is another such hull since $D_j+g=D_j$. Intersecting the countably many translates yields an invariant Borel set containing $D_j$ with the same measure. Irrational rotation is ergodic, as is seen by taking Fourier coefficients of an invariant indicator. Thus this measure is one.
+\end{proof}
+
+The next argument adapts the small open covers used in Grzegorek's universal null set construction \cite{Gr}, in the form of Fremlin \cite[439F]{Fr}. We encode the covers directly in the second variance.
+
+\begin{lemma}\label{lem:graph}
+For $D$ as in Lemma~\ref{lem:split} there is a map $z:D\to\I$ whose graph $\Gamma$ has the following properties.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If a Borel probability on $\I^2$ has atomless first marginal, then $\Gamma$ has outer measure zero under it.
+\item Every subset of $\Gamma$ is universally measurable in $\I^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+List $D=\{x_\alpha:\alpha<\kappa\}$ without repetitions. For each $\alpha$ the initial segment through $x_\alpha$ has cardinality less than $\kappa$. Cover it by a relatively open $O_\alpha\subset[0,1)$ with $\ell(O_\alpha)\le1/2$. Open sets can be coded by points of $\I$ with a Borel membership relation $W\subset[0,1)\times\I$. Indeed, enumerate a countable base, use a binary sequence to select the basic sets in a union, and embed the sequence space as the Cantor set. Use the empty set for unused codes. Restrict the codes to unions of measure at most $1/2$, again using the empty set otherwise. This is a Borel restriction since $z\mapsto\ell(W^z)$ is Borel, where $W^z=\{t:(t,z)\in W\}$. Choose $z(x_\alpha)$ coding $O_\alpha$.
+
+Let $\mu$ have atomless first marginal $\eta$. Every subset of $\I$ of cardinality less than $\kappa$ is $\eta$-outer null. In fact the continuous distribution function of $\eta$ sends $\eta$ to Lebesgue measure, and the image of each such set has Lebesgue outer measure zero. Pull back a Borel null cover of the image.
+
+Choose a Borel hull $M$ of $\Gamma$ with $\mu(M)=\mu^*(\Gamma)$. For fixed $t=x_\beta\in D$, all points $(x_\alpha,z(x_\alpha))$ with $\alpha\ge\beta$ satisfy $(t,z(x_\alpha))\in W$. The remaining points project onto an $\eta$-outer null set. It follows that
+\[
+ f(t):=\int_M\ind_W(t,z)\,\mu(\dd x,\dd z)=\mu(M)
+ \qquad(t\in D).
+\]
+Indeed, intersecting $M$ with the membership event and adjoining a Borel null cover of the remaining points still covers $\Gamma$. The Borel function $f$ therefore equals $\mu(M)$ Lebesgue almost everywhere, since $D$ has full outer measure. Fubini gives
+\[
+ \mu(M)=\int f\dd\ell=\int_M \ell(W^z)\,\mu(\dd x,\dd z)
+       \le \tfrac12\mu(M).
+\]
+This proves (a). For a general first marginal, separate its countably many atoms. On their vertical lines any subset of the graph is countable and hence Borel. The remaining measure, if nonzero, can be normalized and treated by (a). This proves (b).
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Take $A_j=\{(x,z(x)):x\in D_j\}$ and $h_j=\ind_{A_j}$. This use of a graph requires no measurability of the coding map on its domain. Lemma~\ref{lem:graph} gives the required universal measurability of every reward. Since the projections $D_j$ are nonempty and disjoint, \eqref{eq:v} gives $1/m$. Every universally measurable cover of $D_j$ has Lebesgue measure one. The intersection of any $m$ such covers has measure one, so \eqref{eq:s} gives one. A dollar in cash attains this price.
+
+No $D_j$ is Lebesgue measurable, since a disjoint $D_i$ also has full outer measure. Thus Theorem~\ref{th:agg}(i) fails. One can also see the incompatibility directly. Under $P_\ell$ and every continuation agreeing at time $2$, the first marginal of $(X,Z)$ is atomless. Hence $F=0$ almost surely by Lemma~\ref{lem:graph}. Any common conditional value would vanish under $P_\ell$, and by \eqref{eq:mix} under $P_x$ for Lebesgue almost every $x$. Yet for every $x\in D_j$ the value under $P_x$ is $\one{J=j}$, which is positive with probability $1/m$. This contradiction applies to both exercise rules.
+\end{proof}
+
+\begin{corollary}\label{cor:separation}
+There are bounded Lipschitz-in-time payoffs with $\EE=\SSS=1/m$, an optimal hedge and no aggregation at time $2$.
+\end{corollary}
+\begin{proof}
+Retain only $h_1$ from the preceding proof, setting the other payments to zero. The constant vector $(1,0,\ldots,0)$ is a feasible cover. Buying just the first digital option costs $1/m$, equal to the exercise value. The projection $D_1$ still precludes aggregation.
+\end{proof}
+
+\begin{remark}
+There are two different notions of Snell value in formulations of the problem. If the conditional expectation in \eqref{eq:agg} is taken only under the current law $P$, even a Borel payment $F=Z$ in \eqref{eq:family} gives different values at time $2$ under $P^{x,0}$ and $P^{x,1}$. These laws agree on $\HH_2$. Theorem~\ref{th:main} concerns the robust version, which already optimizes over all continuations agreeing at that date. Its price discrepancy persists for a single prescribed payment date.
+\end{remark}
+
+\begin{thebibliography}{99}
+\bibitem{BS} D.~P. Bertsekas and S.~E. Shreve, \emph{Stochastic Optimal Control: The Discrete-Time Case}, Academic Press, New York, 1978.
+\bibitem{Fr} D.~H. Fremlin, \emph{Measure Theory}, vol.~4, Topological Measure Spaces, Torres Fremlin, Colchester, \href{https://www1.essex.ac.uk/maths/people/fremlin/chap43.pdf}{Chapter 43}, 439F.
+\bibitem{Gr} E. Grzegorek, On some results of Darst and Sierpi\'nski concerning universal null and universally measurable sets, \emph{Bull. Acad. Polon. Sci. S\'er. Sci. Math.} \textbf{29} (1981), 1--5.
+\bibitem{L} Z. Liu, \emph{Robust hedging of American options with irregular payoffs}, \href{https://github.com/ffxrqyzby954-create/Robust-Hedging-of-American-Options-with-Irregular-Payoffs}{research draft}, December 2026.
+\bibitem{M} MathFinLib, \href{https://github.com/formal-applied-math/mathfinlib/issues/546}{Research problem MF-OP-010}, issue 546, accessed December 22, 2026.
+\bibitem{NN} A. Neufeld and M. Nutz, Nonlinear L\'evy processes and their characteristics, \emph{Trans. Amer. Math. Soc.} \textbf{369} (2017), 69--95.
+\bibitem{NvH} M. Nutz and R. van Handel, Constructing sublinear expectations on path space, \emph{Stochastic Process. Appl.} \textbf{123} (2013), 3100--3121.
+\bibitem{R} M. Rodrigues, \emph{Robust hedging of American options via aggregated Snell envelopes}, \href{https://arxiv.org/abs/2506.14553}{arXiv:2506.14553}, 2025.
+\end{thebibliography}
+\end{document}
